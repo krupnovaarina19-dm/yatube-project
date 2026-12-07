@@ -3,7 +3,14 @@ from django.http import HttpResponse
 
 
 def index(request):
-    return HttpResponse('Вы на главной странице')
+    # return HttpResponse('Вы на главной странице')
+    template = 'index.html'
+    tittle = 'string'
+    context = {
+        'tittle': tittle
+    }
+    return render(request, template, context)
+   
 # Create your views here.
 
 
