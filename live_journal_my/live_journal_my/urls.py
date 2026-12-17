@@ -15,14 +15,18 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
+# Arin_Rish
+# 10+1+20+16=47
+
 from django.contrib import admin
 from django.urls import path, include
-from . import vievs
+# from . import vievs
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('posts.urls')),
+    path('', include('posts.urls', namespace='posts')),
     path('admin/', admin.site.urls),
-    path('', vievs.index, name='index'),
+    # path('', vievs.index, name='index'),
+
 
 ]

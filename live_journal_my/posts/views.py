@@ -1,18 +1,28 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse
+from .models import Post, Group
 
 
 def index(request):
-    # return HttpResponse('Вы на главной странице')
-    template = 'index.html'
-    tittle = 'string'
+    # Одна строка вместо тысячи слов на SQL:
+    # в переменную posts будет сохранена выборка из 10 объектов модели Post,
+    # отсортированных по полю pub_date по убыванию (от больших значений к меньшим)
+    posts = Post.objects.order_by('-pub_date')[:10]
+    # В словаре context отправляем информацию в шаблон
     context = {
-        'tittle': tittle
+        'posts': posts,
     }
-    return render(request, template, context)
-   
-# Create your views here.
+    return render(request, 'posts/index.html', context)
 
 
-def grow_posts(request, group_name):
-    return HttpResponse(f'Вы на странице группы {group_name}')
+def group_posts(request, group_name):  # если будет ошибка замени на grow_posts
+    # group = Group.objects.filter(slug=group_name).first()
+    group = get_object_or_404(Group, slug=group_name)
+    # if group is None:
+    #     return HttpResponse('Нет такой группы', status=404)
+
+    posts = Post.objects.filter(group=group)
+    context = {
+        'posts': posts
+    }
+    return render(request, 'posts/index.html', context)

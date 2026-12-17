@@ -1,7 +1,8 @@
 from django.urls import path
-from . import views 
+from . import views
 
+app_name = 'posts'
 urlpatterns = [
-    path('', views.index),
-    path('group/<slug:group_name>', views.grow_posts)
+    path('', views.index, name='index'),
+    path('group/<slug:group_name>', views.group_posts, name='group_posts')
 ]
