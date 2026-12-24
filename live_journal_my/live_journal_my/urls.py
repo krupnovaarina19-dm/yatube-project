@@ -20,9 +20,12 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path, include
-# from . import vievs
+
+# from . import views
 
 urlpatterns = [
+    path('auth/', include('users.urls', namespace='users')),
+    path('auth/', include('django.contrib.auth.urls')),
     path('admin/', admin.site.urls),
     path('', include('posts.urls', namespace='posts')),
     path('admin/', admin.site.urls),
